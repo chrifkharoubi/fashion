@@ -1,0 +1,3746 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Y3K DZ — Future Is Now</title>
+
+<style>
+
+/* =========================================================
+   Y3K DZ — PREMIUM FUTURISTIC CLOTHING STORE
+   HTML + CSS + JAVASCRIPT — ONE FILE
+========================================================= */
+
+:root {
+    --bg: #050505;
+    --bg2: #0b0b0b;
+    --card: #101010;
+    --line: rgba(255,255,255,.1);
+    --text: #f5f5f5;
+    --muted: #888;
+    --cyan: #00f5ff;
+    --cyan2: #00a8b0;
+    --green: #35ff9c;
+    --danger: #ff496c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(circle at 50% -10%, rgba(0,245,255,.09), transparent 30%),
+        var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--cyan);
+}
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+.loader {
+    position: fixed;
+    inset: 0;
+    background: #030303;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: .7s;
+}
+
+.loader.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.loader-logo {
+    font-size: 55px;
+    font-weight: 900;
+    letter-spacing: 10px;
+}
+
+.loader-logo span {
+    color: var(--cyan);
+}
+
+.loader-line {
+    width: 180px;
+    height: 2px;
+    background: #222;
+    margin: 25px auto;
+    overflow: hidden;
+}
+
+.loader-line::after {
+    content: "";
+    display: block;
+    width: 50%;
+    height: 100%;
+    background: var(--cyan);
+    animation: loading 1s infinite;
+}
+
+@keyframes loading {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(200%);
+    }
+}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 76px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 5000;
+    background: rgba(5,5,5,.72);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: 6px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon-button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #292929;
+    background: #0c0c0c;
+    color: white;
+    border-radius: 50%;
+    transition: .3s;
+}
+
+.icon-button:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.cart-icon {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -4px;
+    right: -3px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 20px;
+    background: var(--cyan);
+    color: black;
+    font-size: 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 150px 7% 90px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.65) 48%, rgba(0,0,0,.15) 100%),
+        radial-gradient(circle at 75% 50%, rgba(0,245,255,.16), transparent 30%),
+        #050505;
+}
+
+.hero-grid {
+    position: absolute;
+    inset: 0;
+    opacity: .15;
+
+    background-image:
+        linear-gradient(rgba(0,245,255,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,245,255,.12) 1px, transparent 1px);
+
+    background-size: 60px 60px;
+
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.hero-orb {
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    right: 5%;
+    top: 18%;
+    border: 1px solid rgba(0,245,255,.15);
+    box-shadow:
+        0 0 100px rgba(0,245,255,.08),
+        inset 0 0 80px rgba(0,245,255,.05);
+}
+
+.hero-orb::before,
+.hero-orb::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(0,245,255,.1);
+    border-radius: 50%;
+}
+
+.hero-orb::before {
+    inset: 70px;
+}
+
+.hero-orb::after {
+    inset: 150px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 13px;
+    border: 1px solid rgba(0,245,255,.3);
+    background: rgba(0,245,255,.04);
+    color: var(--cyan);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+.hero h1 {
+    font-size: clamp(65px, 10vw, 145px);
+    line-height: .82;
+    letter-spacing: -8px;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--cyan);
+}
+
+.hero-description {
+    max-width: 580px;
+    margin: 35px 0;
+    color: #888;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.primary-button {
+    padding: 16px 27px;
+    border: 1px solid var(--cyan);
+    background: var(--cyan);
+    color: #000;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.primary-button:hover {
+    box-shadow: 0 0 35px rgba(0,245,255,.4);
+    transform: translateY(-3px);
+}
+
+.secondary-button {
+    padding: 16px 27px;
+    border: 1px solid #333;
+    background: rgba(255,255,255,.02);
+    color: white;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.secondary-button:hover {
+    border-color: white;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 50px;
+    margin-top: 70px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 22px;
+}
+
+.stat span {
+    color: #666;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* =========================================================
+   TICKER
+========================================================= */
+
+.ticker {
+    border-top: 1px solid #1b1b1b;
+    border-bottom: 1px solid #1b1b1b;
+    overflow: hidden;
+    white-space: nowrap;
+    background: #080808;
+}
+
+.ticker-track {
+    display: inline-block;
+    padding: 17px 0;
+    animation: ticker 22s linear infinite;
+}
+
+.ticker span {
+    margin: 0 35px;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.ticker strong {
+    color: var(--cyan);
+}
+
+@keyframes ticker {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+
+.section {
+    padding: 120px 7%;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 45px;
+}
+
+.section-kicker {
+    color: var(--cyan);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: clamp(40px, 5vw, 65px);
+    letter-spacing: -3px;
+}
+
+.section-description {
+    color: #666;
+    max-width: 350px;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+/* =========================================================
+   CATEGORY FILTER
+========================================================= */
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filter {
+    padding: 10px 17px;
+    border: 1px solid #252525;
+    background: transparent;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.filter:hover,
+.filter.active {
+    color: black;
+    border-color: var(--cyan);
+    background: var(--cyan);
+}
+
+/* =========================================================
+   PRODUCT GRID
+========================================================= */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.product-card {
+    position: relative;
+    background: #0d0d0d;
+    border: 1px solid #1d1d1d;
+    overflow: hidden;
+    transition: .45s;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0,245,255,.5);
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+}
+
+.product-image {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    background: #111;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+    filter: grayscale(15%);
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+    filter: grayscale(0%);
+}
+
+.product-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    padding: 7px 10px;
+    background: var(--cyan);
+    color: #000;
+    font-size: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.product-badge.hot {
+    background: #fff;
+}
+
+.product-actions {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    z-index: 3;
+}
+
+.wishlist {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    background: rgba(0,0,0,.55);
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.wishlist.active {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.quick-view {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    background: rgba(0,0,0,.8);
+    color: white;
+    font-size: 9px;
+    letter-spacing: 2px;
+    transform: translateY(100%);
+    transition: .35s;
+}
+
+.product-card:hover .quick-view {
+    transform: translateY(0);
+}
+
+.product-info {
+    padding: 19px;
+}
+
+.product-category {
+    color: #666;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.product-name {
+    font-size: 15px;
+    margin-top: 7px;
+    letter-spacing: 1px;
+}
+
+.product-bottom {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-price {
+    color: var(--cyan);
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.add-button {
+    width: 36px;
+    height: 36px;
+    background: white;
+    color: black;
+    border: 0;
+    font-size: 20px;
+    transition: .3s;
+}
+
+.add-button:hover {
+    background: var(--cyan);
+}
+
+/* =========================================================
+   FEATURE BANNER
+========================================================= */
+
+.feature-banner {
+    min-height: 500px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background:
+        linear-gradient(90deg, #050505 10%, rgba(5,5,5,.65), rgba(5,5,5,.1)),
+        url("https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+}
+
+.feature-content {
+    padding: 80px 7%;
+    max-width: 700px;
+}
+
+.feature-content .section-title {
+    font-size: clamp(45px, 6vw, 80px);
+}
+
+.feature-content p {
+    color: #aaa;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 25px 0;
+}
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-image {
+    height: 600px;
+    overflow: hidden;
+    background:
+        url("https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=85")
+        center/cover;
+    border: 1px solid #222;
+}
+
+.about-content p {
+    color: #777;
+    line-height: 1.9;
+    margin: 25px 0;
+}
+
+.about-list {
+    list-style: none;
+    margin-top: 30px;
+}
+
+.about-list li {
+    padding: 15px 0;
+    border-bottom: 1px solid #222;
+    display: flex;
+    justify-content: space-between;
+    color: #999;
+    font-size: 12px;
+}
+
+.about-list span {
+    color: var(--cyan);
+}
+
+/* =========================================================
+   DELIVERY
+========================================================= */
+
+.delivery-section {
+    background: #080808;
+}
+
+.delivery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.delivery-card {
+    padding: 35px;
+    border: 1px solid #202020;
+    background: #0d0d0d;
+    transition: .3s;
+}
+
+.delivery-card:hover {
+    border-color: var(--cyan);
+}
+
+.delivery-icon {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.delivery-card h3 {
+    margin-bottom: 10px;
+}
+
+.delivery-card p {
+    color: #666;
+    line-height: 1.7;
+    font-size: 12px;
+}
+
+/* =========================================================
+   NEWSLETTER
+========================================================= */
+
+.newsletter {
+    text-align: center;
+    padding: 120px 20px;
+    background:
+        radial-gradient(circle at center, rgba(0,245,255,.08), transparent 35%),
+        #060606;
+}
+
+.newsletter h2 {
+    font-size: clamp(40px, 6vw, 75px);
+    letter-spacing: -4px;
+}
+
+.newsletter p {
+    color: #666;
+    margin: 20px auto 30px;
+}
+
+.newsletter-form {
+    max-width: 480px;
+    margin: auto;
+    display: flex;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 15px;
+    background: #111;
+    border: 1px solid #292929;
+    color: white;
+    outline: none;
+}
+
+.newsletter-form button {
+    padding: 0 22px;
+    border: 0;
+    background: var(--cyan);
+    color: black;
+    font-weight: bold;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    padding: 60px 7% 30px;
+    border-top: 1px solid #1c1c1c;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 50px;
+}
+
+.footer-brand p {
+    color: #666;
+    max-width: 300px;
+    margin-top: 18px;
+    line-height: 1.7;
+    font-size: 12px;
+}
+
+.footer-column h4 {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.footer-column a {
+    display: block;
+    color: #666;
+    font-size: 11px;
+    margin: 12px 0;
+}
+
+.footer-column a:hover {
+    color: var(--cyan);
+}
+
+.footer-bottom {
+    border-top: 1px solid #1c1c1c;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    color: #555;
+    font-size: 10px;
+}
+
+/* =========================================================
+   CART DRAWER
+========================================================= */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.72);
+    z-index: 7000;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+}
+
+.overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -480px;
+    width: 460px;
+    max-width: 100%;
+    height: 100vh;
+    z-index: 8000;
+    background: #0b0b0b;
+    border-left: 1px solid #292929;
+    transition: .45s;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-drawer.open {
+    right: 0;
+}
+
+.drawer-header {
+    padding: 25px;
+    border-bottom: 1px solid #222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.drawer-header h2 {
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.close-button {
+    background: transparent;
+    border: 0;
+    color: #888;
+    font-size: 28px;
+}
+
+.close-button:hover {
+    color: white;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 25px;
+}
+
+.empty-cart {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #555;
+}
+
+.cart-product {
+    display: grid;
+    grid-template-columns: 75px 1fr auto;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #222;
+}
+
+.cart-product-image {
+    width: 75px;
+    height: 90px;
+    object-fit: cover;
+}
+
+.cart-product h4 {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.cart-product-size {
+    color: #666;
+    font-size: 9px;
+}
+
+.cart-product-price {
+    color: var(--cyan);
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.qty button {
+    width: 22px;
+    height: 22px;
+    border: 1px solid #333;
+    background: #111;
+    color: white;
+}
+
+.qty span {
+    font-size: 10px;
+}
+
+.remove-product {
+    color: #555;
+    border: 0;
+    background: transparent;
+    font-size: 10px;
+}
+
+.remove-product:hover {
+    color: var(--danger);
+}
+
+.cart-footer {
+    padding: 25px;
+    border-top: 1px solid #222;
+}
+
+.total-line {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    color: #777;
+    font-size: 12px;
+}
+
+.total-line.final {
+    color: white;
+    font-size: 20px;
+    padding-top: 15px;
+    margin-top: 15px;
+    border-top: 1px solid #333;
+}
+
+.total-line.final strong {
+    color: var(--cyan);
+}
+
+.checkout-button {
+    width: 100%;
+    padding: 17px;
+    margin-top: 20px;
+    background: var(--cyan);
+    color: black;
+    border: 0;
+    font-weight: 900;
+}
+
+/* =========================================================
+   PRODUCT MODAL
+========================================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background: rgba(0,0,0,.82);
+}
+
+.modal.active {
+    display: flex;
+}
+
+.product-modal {
+    width: 900px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #0c0c0c;
+    border: 1px solid #2b2b2b;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+}
+
+.modal-image {
+    min-height: 600px;
+}
+
+.modal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-details {
+    padding: 45px;
+}
+
+.modal-category {
+    color: var(--cyan);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.modal-details h2 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.modal-price {
+    font-size: 23px;
+    color: var(--cyan);
+    font-weight: bold;
+}
+
+.modal-description {
+    color: #777;
+    line-height: 1.8;
+    margin: 25px 0;
+    font-size: 13px;
+}
+
+.size-label {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.sizes {
+    display: flex;
+    gap: 7px;
+    margin: 12px 0 25px;
+}
+
+.size {
+    width: 45px;
+    height: 40px;
+    background: #111;
+    color: #aaa;
+    border: 1px solid #333;
+}
+
+.size:hover,
+.size.selected {
+    color: black;
+    background: var(--cyan);
+    border-color: var(--cyan);
+}
+
+.modal-add {
+    width: 100%;
+    padding: 17px;
+    background: white;
+    color: black;
+    border: 0;
+    font-weight: bold;
+}
+
+.modal-add:hover {
+    background: var(--cyan);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #444;
+    background: rgba(0,0,0,.7);
+    color: white;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+/* =========================================================
+   CHECKOUT
+========================================================= */
+
+.checkout-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    display: none;
+    overflow-y: auto;
+    padding: 50px 20px;
+    background: rgba(0,0,0,.92);
+}
+
+.checkout-modal.active {
+    display: block;
+}
+
+.checkout-box {
+    width: 950px;
+    max-width: 100%;
+    margin: auto;
+    background: #0a0a0a;
+    border: 1px solid #292929;
+    padding: 45px;
+}
+
+.checkout-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 40px;
+}
+
+.checkout-header h2 {
+    font-size: 35px;
+    letter-spacing: -1px;
+}
+
+.checkout-header p {
+    color: #666;
+    margin-top: 10px;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 45px;
+}
+
+.form-title {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    background: #111;
+    color: white;
+    border: 1px solid #292929;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--cyan);
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.payment-box {
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #252525;
+    background: #101010;
+}
+
+.payment-box strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.payment-box span {
+    color: #666;
+    font-size: 11px;
+}
+
+.checkout-summary {
+    border: 1px solid #252525;
+    background: #101010;
+    padding: 25px;
+    height: fit-content;
+}
+
+.checkout-summary h3 {
+    margin-bottom: 20px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.checkout-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #202020;
+    font-size: 11px;
+}
+
+.checkout-item span:last-child {
+    color: var(--cyan);
+}
+
+.order-total {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+.order-total div {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    color: #777;
+}
+
+.order-total .grand {
+    color: white;
+    font-size: 20px;
+}
+
+.order-total .grand strong {
+    color: var(--cyan);
+}
+
+.place-order {
+    width: 100%;
+    margin-top: 20px;
+    padding: 17px;
+    border: 0;
+    background: var(--cyan);
+    color: black;
+    font-weight: 900;
+}
+
+.cancel {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+    border: 1px solid #333;
+    background: transparent;
+    color: #777;
+}
+
+/* =========================================================
+   SUCCESS
+========================================================= */
+
+.success-screen {
+    display: none;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.success-screen.active {
+    display: block;
+}
+
+.success-check {
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 30px;
+    font-size: 35px;
+    box-shadow: 0 0 40px rgba(0,245,255,.15);
+}
+
+.success-screen h2 {
+    font-size: 40px;
+}
+
+.success-screen p {
+    color: #666;
+    margin: 15px 0;
+}
+
+.order-number {
+    display: inline-block;
+    color: var(--cyan);
+    border: 1px solid #254b4d;
+    padding: 12px 20px;
+    margin: 15px;
+    letter-spacing: 2px;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 99999;
+    background: #111;
+    border: 1px solid #333;
+    padding: 15px 20px;
+    transform: translateY(120px);
+    opacity: 0;
+    transition: .4s;
+    font-size: 12px;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast span {
+    color: var(--cyan);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width: 1100px) {
+
+    .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 800px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .hero-orb {
+        width: 350px;
+        height: 350px;
+        right: -100px;
+    }
+
+    .hero-stats {
+        gap: 25px;
+    }
+
+    .section {
+        padding: 80px 6%;
+    }
+
+    .section-header {
+        display: block;
+    }
+
+    .section-description {
+        margin-top: 15px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-image {
+        height: 330px;
+    }
+
+    .about-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-image {
+        height: 450px;
+    }
+
+    .delivery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-modal {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-image {
+        min-height: 350px;
+        max-height: 450px;
+    }
+
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .hero h1 {
+        font-size: 65px;
+        letter-spacing: -5px;
+    }
+
+    .hero-stats {
+        flex-wrap: wrap;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 430px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .checkout-box {
+        padding: 25px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .newsletter-form button {
+        padding: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .primary-button,
+    .secondary-button {
+        text-align: center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =========================================================
+     LOADER
+========================================================= -->
+
+<div class="loader" id="loader">
+
+    <div class="loader-content">
+
+        <div class="loader-logo">
+            Y<span>3</span>K
+        </div>
+
+        <div class="loader-line"></div>
+
+        <small style="color:#555;letter-spacing:3px;">
+            INITIALIZING FUTURE...
+        </small>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<header class="nav">
+
+    <a href="#home" class="logo">
+        Y<span>3</span>K
+    </a>
+
+    <ul class="nav-links">
+
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#shop">SHOP</a></li>
+        <li><a href="#about">STORY</a></li>
+        <li><a href="#delivery">DELIVERY</a></li>
+
+    </ul>
+
+    <div class="nav-actions">
+
+        <button class="icon-button" onclick="openWishlist()">
+            ♡
+        </button>
+
+        <button
+            class="icon-button cart-icon"
+            onclick="openCart()">
+
+            🛒
+
+            <span
+                class="cart-count"
+                id="cartCount">
+                0
+            </span>
+
+        </button>
+
+        <button class="icon-button mobile-menu">
+            ☰
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-grid"></div>
+
+    <div class="hero-orb"></div>
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+
+            <span class="live-dot"></span>
+
+            NEW DROP // ALGERIA // 2026
+
+        </div>
+
+        <h1>
+            FUTURE<br>
+            <span>IS NOW.</span>
+        </h1>
+
+        <p class="hero-description">
+
+            Y3K is an Algerian futuristic streetwear concept
+            built for the generation that refuses to look ordinary.
+            Technical silhouettes. Cyber aesthetics. No limits.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#shop" class="primary-button">
+                EXPLORE COLLECTION →
+            </a>
+
+            <a href="#about" class="secondary-button">
+                DISCOVER Y3K
+            </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div class="stat">
+                <strong>69</strong>
+                <span>WILAYAS</span>
+            </div>
+
+            <div class="stat">
+                <strong>COD</strong>
+                <span>PAYMENT</span>
+            </div>
+
+            <div class="stat">
+                <strong>24/7</strong>
+                <span>ONLINE</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     TICKER
+========================================================= -->
+
+<div class="ticker">
+
+    <div class="ticker-track">
+
+        <span><strong>Y3K</strong> FUTURE WEAR</span>
+        <span>MADE FOR THE NEXT GENERATION</span>
+        <span><strong>ALGERIA</strong> → WORLD</span>
+        <span>LIMITED DROPS</span>
+        <span>TECHNICAL STREETWEAR</span>
+
+        <span><strong>Y3K</strong> FUTURE WEAR</span>
+        <span>MADE FOR THE NEXT GENERATION</span>
+        <span><strong>ALGERIA</strong> → WORLD</span>
+        <span>LIMITED DROPS</span>
+        <span>TECHNICAL STREETWEAR</span>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     SHOP
+========================================================= -->
+
+<section class="section" id="shop">
+
+    <div class="section-header">
+
+        <div>
+
+            <div class="section-kicker">
+                DROP 001 / 2026
+            </div>
+
+            <h2 class="section-title">
+                THE COLLECTION
+            </h2>
+
+        </div>
+
+        <p class="section-description">
+
+            Futuristic silhouettes created for Algerian
+            streets. Select a product to see details,
+            available sizes and add it to your cart.
+
+        </p>
+
+    </div>
+
+
+    <div class="filters">
+
+        <button
+            class="filter active"
+            data-category="all">
+            ALL
+        </button>
+
+        <button
+            class="filter"
+            data-category="outerwear">
+            OUTERWEAR
+        </button>
+
+        <button
+            class="filter"
+            data-category="tops">
+            TOPS
+        </button>
+
+        <button
+            class="filter"
+            data-category="pants">
+            PANTS
+        </button>
+
+        <button
+            class="filter"
+            data-category="accessories">
+            ACCESSORIES
+        </button>
+
+    </div>
+
+
+    <div
+        class="products-grid"
+        id="productsGrid">
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FEATURE
+========================================================= -->
+
+<section class="feature-banner">
+
+    <div class="feature-content">
+
+        <div class="section-kicker">
+            Y3K SYSTEM 01
+        </div>
+
+        <h2 class="section-title">
+            DRESS<br>
+            BEYOND<br>
+            2099.
+        </h2>
+
+        <p>
+            Oversized proportions, technical fabrics and
+            futuristic details designed to make everyday
+            streetwear feel like it came from another era.
+        </p>
+
+        <a href="#shop" class="primary-button">
+            SHOP SYSTEM 01 →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     ABOUT
+========================================================= -->
+
+<section class="section" id="about">
+
+    <div class="about-section">
+
+        <div class="about-image"></div>
+
+        <div class="about-content">
+
+            <div class="section-kicker">
+                THE Y3K PHILOSOPHY
+            </div>
+
+            <h2 class="section-title">
+                MADE IN<br>
+                <span style="color:var(--cyan)">
+                    ALGERIA.
+                </span>
+            </h2>
+
+            <p>
+
+                Y3K was created around one simple idea:
+                fashion should feel like the future.
+
+                We combine underground streetwear,
+                cyber culture and modern Algerian identity
+                into pieces designed to stand out.
+
+            </p>
+
+            <ul class="about-list">
+
+                <li>
+                    <span>01</span>
+                    FUTURISTIC DESIGN
+                    <span>↗</span>
+                </li>
+
+                <li>
+                    <span>02</span>
+                    ALGERIAN IDENTITY
+                    <span>↗</span>
+                </li>
+
+                <li>
+                    <span>03</span>
+                    LIMITED COLLECTIONS
+                    <span>↗</span>
+                </li>
+
+                <li>
+                    <span>04</span>
+                    DELIVERY ACROSS ALGERIA
+                    <span>↗</span>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     DELIVERY
+========================================================= -->
+
+<section
+    class="section delivery-section"
+    id="delivery">
+
+    <div class="section-header">
+
+        <div>
+
+            <div class="section-kicker">
+                Y3K LOGISTICS
+            </div>
+
+            <h2 class="section-title">
+                DELIVERY
+            </h2>
+
+        </div>
+
+        <p class="section-description">
+            Order from anywhere in Algeria.
+            Choose your wilaya during checkout.
+        </p>
+
+    </div>
+
+
+    <div class="delivery-grid">
+
+        <div class="delivery-card">
+
+            <div class="delivery-icon">
+                🚚
+            </div>
+
+            <h3>
+                HOME DELIVERY
+            </h3>
+
+            <p>
+                We deliver your order directly to your
+                address. Delivery fee is calculated
+                according to your destination.
+            </p>
+
+        </div>
+
+
+        <div class="delivery-card">
+
+            <div class="delivery-icon">
+                💵
+            </div>
+
+            <h3>
+                CASH ON DELIVERY
+            </h3>
+
+            <p>
+                Pay when your package arrives.
+                Simple and convenient.
+            </p>
+
+        </div>
+
+
+        <div class="delivery-card">
+
+            <div class="delivery-icon">
+                🇩🇿
+            </div>
+
+            <h3>
+                ALL ALGERIA
+            </h3>
+
+            <p>
+                Select your wilaya and commune during
+                checkout. Orders are prepared after
+                confirmation.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     NEWSLETTER
+========================================================= -->
+
+<section class="newsletter">
+
+    <div class="section-kicker">
+        Y3K TRANSMISSION
+    </div>
+
+    <h2>
+        ENTER THE<br>
+        FUTURE.
+    </h2>
+
+    <p>
+        Get notified about new drops and limited releases.
+    </p>
+
+    <form
+        class="newsletter-form"
+        onsubmit="subscribe(event)">
+
+        <input
+            type="email"
+            id="newsletterEmail"
+            placeholder="your@email.com"
+            required>
+
+        <button type="submit">
+            JOIN
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <div class="footer-top">
+
+        <div class="footer-brand">
+
+            <div class="logo">
+                Y<span>3</span>K
+            </div>
+
+            <p>
+                Futuristic Algerian streetwear.
+                Designed for the next generation.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>SHOP</h4>
+
+            <a href="#shop">New Drop</a>
+            <a href="#shop">Outerwear</a>
+            <a href="#shop">Tops</a>
+            <a href="#shop">Pants</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>INFO</h4>
+
+            <a href="#about">About Y3K</a>
+            <a href="#delivery">Delivery</a>
+            <a href="#shop">Collections</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>SOCIAL</h4>
+
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+            <a href="#">Facebook</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>
+            © 2026 Y3K DZ
+        </span>
+
+        <span>
+            FUTURE IS NOW.
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================================
+     OVERLAY
+========================================================= -->
+
+<div
+    class="overlay"
+    id="overlay"
+    onclick="closeAllPanels()">
+</div>
+
+
+<!-- =========================================================
+     CART DRAWER
+========================================================= -->
+
+<aside
+    class="cart-drawer"
+    id="cartDrawer">
+
+    <div class="drawer-header">
+
+        <h2>
+            YOUR CART
+        </h2>
+
+        <button
+            class="close-button"
+            onclick="closeCart()">
+            ×
+        </button>
+
+    </div>
+
+
+    <div
+        class="cart-items"
+        id="cartItems">
+    </div>
+
+
+    <div class="cart-footer">
+
+        <div class="total-line">
+
+            <span>
+                SUBTOTAL
+            </span>
+
+            <span id="cartSubtotal">
+                0 DZD
+            </span>
+
+        </div>
+
+
+        <div class="total-line">
+
+            <span>
+                DELIVERY
+            </span>
+
+            <span id="cartDelivery">
+                0 DZD
+            </span>
+
+        </div>
+
+
+        <div class="total-line final">
+
+            <span>
+                TOTAL
+            </span>
+
+            <strong id="cartTotal">
+                0 DZD
+            </strong>
+
+        </div>
+
+
+        <button
+            class="checkout-button"
+            onclick="openCheckout()">
+
+            CHECKOUT →
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================================================
+     PRODUCT MODAL
+========================================================= -->
+
+<div
+    class="modal"
+    id="productModal">
+
+    <div class="product-modal">
+
+        <button
+            class="modal-close"
+            onclick="closeProductModal()">
+            ×
+        </button>
+
+
+        <div class="modal-image">
+
+            <img
+                id="modalImage"
+                src=""
+                alt="Product">
+
+        </div>
+
+
+        <div class="modal-details">
+
+            <div
+                class="modal-category"
+                id="modalCategory">
+            </div>
+
+            <h2 id="modalName">
+            </h2>
+
+            <div
+                class="modal-price"
+                id="modalPrice">
+            </div>
+
+            <p
+                class="modal-description"
+                id="modalDescription">
+            </p>
+
+
+            <div class="size-label">
+                SELECT SIZE
+            </div>
+
+            <div class="sizes">
+
+                <button class="size" onclick="selectSize(this)">
+                    XS
+                </button>
+
+                <button class="size" onclick="selectSize(this)">
+                    S
+                </button>
+
+                <button class="size selected" onclick="selectSize(this)">
+                    M
+                </button>
+
+                <button class="size" onclick="selectSize(this)">
+                    L
+                </button>
+
+                <button class="size" onclick="selectSize(this)">
+                    XL
+                </button>
+
+            </div>
+
+
+            <button
+                class="modal-add"
+                onclick="addModalProduct()">
+
+                ADD TO CART
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     CHECKOUT MODAL
+========================================================= -->
+
+<div
+    class="checkout-modal"
+    id="checkoutModal">
+
+    <div class="checkout-box">
+
+        <div
+            id="checkoutContent">
+
+            <div class="checkout-header">
+
+                <div>
+
+                    <div class="section-kicker">
+                        FINAL STEP
+                    </div>
+
+                    <h2>
+                        COMPLETE YOUR ORDER
+                    </h2>
+
+                    <p>
+                        Enter your Algerian delivery information.
+                    </p>
+
+                </div>
+
+                <button
+                    class="close-button"
+                    onclick="closeCheckout()">
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="checkout-grid">
+
+                <!-- FORM -->
+
+                <div>
+
+                    <div class="form-title">
+                        CUSTOMER INFORMATION
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>
+                                FULL NAME *
+                            </label>
+
+                            <input
+                                id="customerName"
+                                type="text"
+                                placeholder="Your full name">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                PHONE *
+                            </label>
+
+                            <input
+                                id="customerPhone"
+                                type="tel"
+                                placeholder="05 XX XX XX XX">
+
+                        </div>
+
+
+                        <div class="form-group full">
+
+                            <label>
+                                EMAIL
+                            </label>
+
+                            <input
+                                id="customerEmail"
+                                type="email"
+                                placeholder="your@email.com">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                WILAYA *
+                            </label>
+
+                            <select id="customerWilaya">
+                                <option value="">
+                                    SELECT WILAYA
+                                </option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                COMMUNE *
+                            </label>
+
+                            <input
+                                id="customerCommune"
+                                type="text"
+                                placeholder="Your commune">
+
+                        </div>
+
+
+                        <div class="form-group full">
+
+                            <label>
+                                DELIVERY ADDRESS *
+                            </label>
+
+                            <textarea
+                                id="customerAddress"
+                                placeholder="Street, building, apartment...">
+                            </textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="payment-box">
+
+                        <strong>
+                            💵 CASH ON DELIVERY
+                        </strong>
+
+                        <span>
+                            Pay when your order arrives.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUMMARY -->
+
+                <div class="checkout-summary">
+
+                    <h3>
+                        ORDER SUMMARY
+                    </h3>
+
+                    <div
+                        id="checkoutItems">
+                    </div>
+
+
+                    <div class="order-total">
+
+                        <div>
+
+                            <span>
+                                SUBTOTAL
+                            </span>
+
+                            <span id="checkoutSubtotal">
+                                0 DZD
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                DELIVERY
+                            </span>
+
+                            <span id="checkoutDelivery">
+                                0 DZD
+                            </span>
+
+                        </div>
+
+
+                        <div class="grand">
+
+                            <span>
+                                TOTAL
+                            </span>
+
+                            <strong id="checkoutTotal">
+                                0 DZD
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="place-order"
+                        onclick="placeOrder()">
+
+                        CONFIRM ORDER
+
+                    </button>
+
+
+                    <button
+                        class="cancel"
+                        onclick="closeCheckout()">
+
+                        BACK TO STORE
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUCCESS -->
+
+        <div
+            class="success-screen"
+            id="successScreen">
+
+            <div class="success-check">
+                ✓
+            </div>
+
+            <h2>
+                ORDER CONFIRMED
+            </h2>
+
+            <p>
+                Thank you for choosing Y3K.
+            </p>
+
+            <div class="order-number" id="orderNumber">
+                Y3K-000000
+            </div>
+
+            <p>
+                We will contact you by phone to confirm
+                your order before shipping.
+            </p>
+
+            <button
+                class="primary-button"
+                onclick="finishOrder()">
+
+                BACK TO Y3K
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    class="toast"
+    id="toast">
+
+    <span>Y3K</span>
+    <br>
+    <span id="toastMessage">
+        Added to cart.
+    </span>
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+/* =========================================================
+   PRODUCTS
+========================================================= */
+
+const products = [
+
+    {
+        id: 1,
+        name: "CYBER SHELL",
+        category: "outerwear",
+        categoryLabel: "OUTERWEAR",
+        price: 18900,
+        image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=85",
+        description:
+        "Oversized technical shell jacket inspired by cyber utility systems. Designed with a futuristic silhouette and everyday streetwear comfort.",
+        badge: "NEW"
+    },
+
+    {
+        id: 2,
+        name: "VOID CARGO",
+        category: "pants",
+        categoryLabel: "PANTS",
+        price: 12500,
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
+        description:
+        "Wide-leg tactical cargo pants with multiple utility pockets and an oversized Y3K silhouette.",
+        badge: "LIMITED"
+    },
+
+    {
+        id: 3,
+        name: "NEON CORE TEE",
+        category: "tops",
+        categoryLabel: "TOPS",
+        price: 6900,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
+        description:
+        "Heavyweight oversized T-shirt with minimalist futuristic graphics and a relaxed streetwear fit.",
+        badge: "DROP"
+    },
+
+    {
+        id: 4,
+        name: "SYSTEM HOODIE",
+        category: "tops",
+        categoryLabel: "TOPS",
+        price: 10900,
+        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
+        description:
+        "Premium oversized hoodie with a clean cyber aesthetic, heavy cotton construction and futuristic detailing.",
+        badge: "HOT"
+    },
+
+    {
+        id: 5,
+        name: "NIGHT RUNNER",
+        category: "outerwear",
+        categoryLabel: "OUTERWEAR",
+        price: 22900,
+        image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?auto=format&fit=crop&w=900&q=85",
+        description:
+        "Technical urban jacket created for night movement and futuristic city environments.",
+        badge: "LIMITED"
+    },
+
+    {
+        id: 6,
+        name: "PARALLEL PANTS",
+        category: "pants",
+        categoryLabel: "PANTS",
+        price: 13900,
+        image: "https://images.unsplash.com/photo-1506629905607-d9d0a9f8b4b5?auto=format&fit=crop&w=900&q=85",
+        description:
+        "Relaxed futuristic trousers with an experimental silhouette and technical streetwear construction.",
+        badge: "NEW"
+    },
+
+    {
+        id: 7,
+        name: "NEO SHADES",
+        category: "accessories",
+        categoryLabel: "ACCESSORIES",
+        price: 5900,
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85",
+        description:
+        "Reflective futuristic sunglasses designed to complete your Y3K system.",
+        badge: "DROP"
+    },
+
+    {
+        id: 8,
+        name: "CORE CAP",
+        category: "accessories",
+        categoryLabel: "ACCESSORIES",
+        price: 4500,
+        image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85",
+        description:
+        "Minimal technical cap with a clean Y3K aesthetic for everyday streetwear.",
+        badge: "NEW"
+    }
+
+];
+
+
+/* =========================================================
+   WILAYAS
+========================================================= */
+
+const wilayas = [
+
+"01 - Adrar",
+"02 - Chlef",
+"03 - Laghouat",
+"04 - Oum El Bouaghi",
+"05 - Batna",
+"06 - Béjaïa",
+"07 - Biskra",
+"08 - Béchar",
+"09 - Blida",
+"10 - Bouira",
+"11 - Tamanrasset",
+"12 - Tébessa",
+"13 - Tlemcen",
+"14 - Tiaret",
+"15 - Tizi Ouzou",
+"16 - Alger",
+"17 - Djelfa",
+"18 - Jijel",
+"19 - Sétif",
+"20 - Saïda",
+"21 - Skikda",
+"22 - Sidi Bel Abbès",
+"23 - Annaba",
+"24 - Guelma",
+"25 - Constantine",
+"26 - Médéa",
+"27 - Mostaganem",
+"28 - M'Sila",
+"29 - Mascara",
+"30 - Ouargla",
+"31 - Oran",
+"32 - El Bayadh",
+"33 - Illizi",
+"34 - Bordj Bou Arréridj",
+"35 - Boumerdès",
+"36 - El Tarf",
+"37 - Tindouf",
+"38 - Tissemsilt",
+"39 - El Oued",
+"40 - Khenchela",
+"41 - Souk Ahras",
+"42 - Tipaza",
+"43 - Mila",
+"44 - Aïn Defla",
+"45 - Naâma",
+"46 - Aïn Témouchent",
+"47 - Ghardaïa",
+"48 - Relizane",
+"49 - Timimoun",
+"50 - Bordj Badji Mokhtar",
+"51 - Ouled Djellal",
+"52 - Béni Abbès",
+"53 - In Salah",
+"54 - In Guezzam",
+"55 - Touggourt",
+"56 - Djanet",
+"57 - El M'Ghair",
+"58 - El Meniaâ",
+"59 - Aflou",
+"60 - Barika",
+"61 - El Kantara",
+"62 - Bir El Ater",
+"63 - El Aricha",
+"64 - Ksar Chellala",
+"65 - Aïn Oussera",
+"66 - Messaad",
+"67 - Ksar El Boukhari",
+"68 - Bou Saâda",
+"69 - El Bayadh Sidi Cheikh"
+
+];
+
+
+/* =========================================================
+   CART
+========================================================= */
+
+let cart = [];
+
+let wishlist = [];
+
+let currentProduct = null;
+
+let selectedSize = "M";
+
+
+/* =========================================================
+   FORMAT PRICE
+========================================================= */
+
+function money(value) {
+
+    return value.toLocaleString("fr-DZ") + " DZD";
+
+}
+
+
+/* =========================================================
+   DISPLAY PRODUCTS
+========================================================= */
+
+function renderProducts(category = "all") {
+
+    const grid =
+        document.getElementById("productsGrid");
+
+    grid.innerHTML = "";
+
+    const filtered =
+        category === "all"
+        ? products
+        : products.filter(
+            product => product.category === category
+        );
+
+
+    filtered.forEach(product => {
+
+        const card =
+            document.createElement("article");
+
+        card.className = "product-card";
+
+        card.innerHTML = `
+
+            <div class="product-image">
+
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    loading="lazy">
+
+                <div class="product-badge
+                    ${product.badge === "HOT" ? "hot" : ""}">
+                    ${product.badge}
+                </div>
+
+                <div class="product-actions">
+
+                    <button
+                        class="wishlist
+                        ${wishlist.includes(product.id) ? "active" : ""}"
+                        onclick="toggleWishlist(event, ${product.id})">
+
+                        ♥
+                    </button>
+
+                </div>
+
+                <button
+                    class="quick-view"
+                    onclick="openProduct(${product.id})">
+
+                    QUICK VIEW
+
+                </button>
+
+            </div>
+
+
+            <div class="product-info">
+
+                <div class="product-category">
+                    ${product.categoryLabel}
+                </div>
+
+                <div class="product-name">
+                    ${product.name}
+                </div>
+
+                <div class="product-bottom">
+
+                    <div class="product-price">
+                        ${money(product.price)}
+                    </div>
+
+                    <button
+                        class="add-button"
+                        onclick="openProduct(${product.id})">
+
+                        +
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* =========================================================
+   FILTERS
+========================================================= */
+
+document
+.querySelectorAll(".filter")
+.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document
+        .querySelectorAll(".filter")
+        .forEach(b => b.classList.remove("active"));
+
+        button.classList.add("active");
+
+        renderProducts(
+            button.dataset.category
+        );
+
+    });
+
+});
+
+
+/* =========================================================
+   PRODUCT MODAL
+========================================================= */
+
+function openProduct(id) {
+
+    const product =
+        products.find(p => p.id === id);
+
+    if (!product) return;
+
+    currentProduct = product;
+
+    document.getElementById("modalImage").src =
+        product.image;
+
+    document.getElementById("modalCategory").textContent =
+        product.categoryLabel;
+
+    document.getElementById("modalName").textContent =
+        product.name;
+
+    document.getElementById("modalPrice").textContent =
+        money(product.price);
+
+    document.getElementById("modalDescription").textContent =
+        product.description;
+
+    selectedSize = "M";
+
+    document
+    .querySelectorAll(".size")
+    .forEach(button => {
+
+        button.classList.toggle(
+            "selected",
+            button.textContent === "M"
+        );
+
+    });
+
+    document
+    .getElementById("productModal")
+    .classList.add("active");
+
+}
+
+
+function closeProductModal() {
+
+    document
+    .getElementById("productModal")
+    .classList.remove("active");
+
+}
+
+
+function selectSize(button) {
+
+    document
+    .querySelectorAll(".size")
+    .forEach(b => b.classList.remove("selected"));
+
+    button.classList.add("selected");
+
+    selectedSize =
+        button.textContent;
+
+}
+
+
+function addModalProduct() {
+
+    if (!currentProduct) return;
+
+    addToCart(
+        currentProduct.id,
+        selectedSize
+    );
+
+    closeProductModal();
+
+}
+
+
+/* =========================================================
+   ADD TO CART
+========================================================= */
+
+function addToCart(productId, size = "M") {
+
+    const product =
+        products.find(p => p.id === productId);
+
+    if (!product) return;
+
+
+    const existing =
+        cart.find(
+            item =>
+            item.productId === productId &&
+            item.size === size
+        );
+
+
+    if (existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+
+            productId: productId,
+            size: size,
+            quantity: 1
+
+        });
+
+    }
+
+
+    updateCart();
+
+    showToast(
+        product.name + " added to cart."
+    );
+
+}
+
+
+/* =========================================================
+   UPDATE CART
+========================================================= */
+
+function updateCart() {
+
+    const container =
+        document.getElementById("cartItems");
+
+    container.innerHTML = "";
+
+    let subtotal = 0;
+
+    let count = 0;
+
+
+    if (cart.length === 0) {
+
+        container.innerHTML = `
+
+            <div class="empty-cart">
+
+                <div>
+
+                    <div style="font-size:40px;margin-bottom:15px;">
+                        🛒
+                    </div>
+
+                    <p>
+                        YOUR CART IS EMPTY
+                    </p>
+
+                    <small>
+                        Discover the future.
+                    </small>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    cart.forEach((item, index) => {
+
+        const product =
+            products.find(
+                p => p.id === item.productId
+            );
+
+        if (!product) return;
+
+
+        const total =
+            product.price * item.quantity;
+
+        subtotal += total;
+
+        count += item.quantity;
+
+
+        const row =
+            document.createElement("div");
+
+        row.className = "cart-product";
+
+        row.innerHTML = `
+
+            <img
+                class="cart-product-image"
+                src="${product.image}"
+                alt="${product.name}">
+
+            <div>
+
+                <h4>
+                    ${product.name}
+                </h4>
+
+                <div class="cart-product-size">
+                    SIZE: ${item.size}
+                </div>
+
+                <div class="cart-product-price">
+                    ${money(product.price)}
+                </div>
+
+                <div class="qty">
+
+                    <button
+                        onclick="changeQuantity(${index}, -1)">
+                        −
+                    </button>
+
+                    <span>
+                        ${item.quantity}
+                    </span>
+
+                    <button
+                        onclick="changeQuantity(${index}, 1)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button
+                class="remove-product"
+                onclick="removeCartItem(${index})">
+
+                ×
+
+            </button>
+
+        `;
+
+        container.appendChild(row);
+
+    });
+
+
+    const delivery =
+        cart.length > 0 ? 600 : 0;
+
+
+    document.getElementById("cartCount")
+        .textContent = count;
+
+    document.getElementById("cartSubtotal")
+        .textContent = money(subtotal);
+
+    document.getElementById("cartDelivery")
+        .textContent = money(delivery);
+
+    document.getElementById("cartTotal")
+        .textContent =
+        money(subtotal + delivery);
+
+}
+
+
+/* =========================================================
+   QUANTITY
+========================================================= */
+
+function changeQuantity(index, change) {
+
+    cart[index].quantity += change;
+
+    if (cart[index].quantity <= 0) {
+
+        cart.splice(index, 1);
+
+    }
+
+    updateCart();
+
+}
+
+
+/* =========================================================
+   REMOVE
+========================================================= */
+
+function removeCartItem(index) {
+
+    cart.splice(index, 1);
+
+    updateCart();
+
+}
+
+
+/* =========================================================
+   CART OPEN/CLOSE
+========================================================= */
+
+function openCart() {
+
+    document
+    .getElementById("cartDrawer")
+    .classList.add("open");
+
+    document
+    .getElementById("overlay")
+    .classList.add("active");
+
+}
+
+
+function closeCart() {
+
+    document
+    .getElementById("cartDrawer")
+    .classList.remove("open");
+
+    document
+    .getElementById("overlay")
+    .classList.remove("active");
+
+}
+
+
+function closeAllPanels() {
+
+    closeCart();
+
+    closeProductModal();
+
+}
+
+
+/* =========================================================
+   WISHLIST
+========================================================= */
+
+function toggleWishlist(event, id) {
+
+    event.stopPropagation();
+
+    if (wishlist.includes(id)) {
+
+        wishlist =
+            wishlist.filter(
+                item => item !== id
+            );
+
+        showToast("Removed from wishlist.");
+
+    } else {
+
+        wishlist.push(id);
+
+        showToast("Added to wishlist.");
+
+    }
+
+    renderProducts();
+
+}
+
+
+function openWishlist() {
+
+    const count = wishlist.length;
+
+    if (count === 0) {
+
+        showToast("Your wishlist is empty.");
+
+        return;
+
+    }
+
+    const names =
+        wishlist
+        .map(id =>
+            products.find(p => p.id === id)?.name
+        )
+        .join(", ");
+
+    showToast(
+        "Wishlist: " + names
+    );
+
+}
+
+
+/* =========================================================
+   CHECKOUT
+========================================================= */
+
+function openCheckout() {
+
+    if (cart.length === 0) {
+
+        showToast("Your cart is empty.");
+
+        return;
+
+    }
+
+
+    closeCart();
+
+    updateCheckout();
+
+    document
+    .getElementById("checkoutModal")
+    .classList.add("active");
+
+}
+
+
+function closeCheckout() {
+
+    document
+    .getElementById("checkoutModal")
+    .classList.remove("active");
+
+}
+
+
+/* =========================================================
+   CHECKOUT SUMMARY
+========================================================= */
+
+function updateCheckout() {
+
+    const container =
+        document.getElementById("checkoutItems");
+
+    container.innerHTML = "";
+
+    let subtotal = 0;
+
+
+    cart.forEach(item => {
+
+        const product =
+            products.find(
+                p => p.id === item.productId
+            );
+
+        if (!product) return;
+
+
+        const total =
+            product.price * item.quantity;
+
+        subtotal += total;
+
+
+        const row =
+            document.createElement("div");
+
+        row.className =
+            "checkout-item";
+
+        row.innerHTML = `
+
+            <span>
+                ${product.name}
+                × ${item.quantity}
+                / ${item.size}
+            </span>
+
+            <span>
+                ${money(total)}
+            </span>
+
+        `;
+
+        container.appendChild(row);
+
+    });
+
+
+    const delivery = 600;
+
+
+    document.getElementById("checkoutSubtotal")
+        .textContent = money(subtotal);
+
+    document.getElementById("checkoutDelivery")
+        .textContent = money(delivery);
+
+    document.getElementById("checkoutTotal")
+        .textContent =
+        money(subtotal + delivery);
+
+}
+
+
+/* =========================================================
+   WILAYA DROPDOWN
+========================================================= */
+
+const wilayaSelect =
+    document.getElementById("customerWilaya");
+
+
+wilayas.forEach(wilaya => {
+
+    const option =
+        document.createElement("option");
+
+    option.value = wilaya;
+    option.textContent = wilaya;
+
+    wilayaSelect.appendChild(option);
+
+});
+
+
+/* =========================================================
+   PLACE ORDER
+========================================================= */
+
+function placeOrder() {
+
+    const name =
+        document
+        .getElementById("customerName")
+        .value.trim();
+
+    const phone =
+        document
+        .getElementById("customerPhone")
+        .value.trim();
+
+    const email =
+        document
+        .getElementById("customerEmail")
+        .value.trim();
+
+    const wilaya =
+        document
+        .getElementById("customerWilaya")
+        .value;
+
+    const commune =
+        document
+        .getElementById("customerCommune")
+        .value.trim();
+
+    const address =
+        document
+        .getElementById("customerAddress")
+        .value.trim();
+
+
+    if (
+        !name ||
+        !phone ||
+        !wilaya ||
+        !commune ||
+        !address
+    ) {
+
+        showToast(
+            "Please complete all required fields."
+        );
+
+        return;
+
+    }
+
+
+    if (phone.length < 9) {
+
+        showToast(
+            "Please enter a valid phone number."
+        );
+
+        return;
+
+    }
+
+
+    const orderNumber =
+        "Y3K-" +
+        Math.floor(
+            100000 + Math.random() * 900000
+        );
+
+
+    /*
+       This object contains all order information.
+
+       For a real website, send this data
+       to your backend/database here.
+    */
+
+    const order = {
+
+        orderNumber,
+
+        customer: {
+
+            name,
+            phone,
+            email,
+            wilaya,
+            commune,
+            address
+
+        },
+
+        products: cart,
+
+        payment:
+            "Cash on Delivery",
+
+        createdAt:
+            new Date().toISOString()
+
+    };
+
+
+    console.log(
+        "Y3K NEW ORDER:",
+        order
+    );
+
+
+    document.getElementById("orderNumber")
+        .textContent = orderNumber;
+
+
+    document
+    .getElementById("checkoutContent")
+    .style.display = "none";
+
+
+    document
+    .getElementById("successScreen")
+    .classList.add("active");
+
+
+    cart = [];
+
+    updateCart();
+
+}
+
+
+/* =========================================================
+   FINISH ORDER
+========================================================= */
+
+function finishOrder() {
+
+    document
+    .getElementById("successScreen")
+    .classList.remove("active");
+
+    document
+    .getElementById("checkoutContent")
+    .style.display = "block";
+
+    document
+    .getElementById("checkoutModal")
+    .classList.remove("active");
+
+
+    document
+    .getElementById("customerName")
+    .value = "";
+
+    document
+    .getElementById("customerPhone")
+    .value = "";
+
+    document
+    .getElementById("customerEmail")
+    .value = "";
+
+    document
+    .getElementById("customerWilaya")
+    .value = "";
+
+    document
+    .getElementById("customerCommune")
+    .value = "";
+
+    document
+    .getElementById("customerAddress")
+    .value = "";
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer;
+
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById("toast");
+
+    document.getElementById("toastMessage")
+        .textContent = message;
+
+
+    toast.classList.add("show");
+
+
+    clearTimeout(toastTimer);
+
+
+    toastTimer =
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 3000);
+
+}
+
+
+/* =========================================================
+   NEWSLETTER
+========================================================= */
+
+function subscribe(event) {
+
+    event.preventDefault();
+
+    const email =
+        document
+        .getElementById("newsletterEmail")
+        .value.trim();
+
+
+    if (!email) return;
+
+
+    showToast(
+        "Welcome to the Y3K transmission."
+    );
+
+
+    document
+    .getElementById("newsletterEmail")
+    .value = "";
+
+}
+
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+
+        document
+        .getElementById("loader")
+        .classList.add("hide");
+
+    }, 1000);
+
+});
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+renderProducts();
+
+updateCart();
+
+
+/* =========================================================
+   ESCAPE KEY
+========================================================= */
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+        closeCart();
+
+        closeProductModal();
+
+        closeCheckout();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```
